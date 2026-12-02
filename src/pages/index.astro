@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import StandardCard from '../components/StandardCard.astro';
+import { standards } from '../data/standards';
+
+const current = standards.filter((s) => !s.legacy);
+const legacy = standards.filter((s) => s.legacy);
+---
+<Base title="IPTC Developers: resources for IPTC standards">
+  <section class="hero">
+    <p class="kicker">IPTC Developers</p>
+    <h1>Developer resources for IPTC standards</h1>
+    <p class="sub">
+      Specifications, guidelines, schemas and code for the standards IPTC maintains, with each standard's developer
+      wiki for change requests and release notes.
+    </p>
+  </section>
+
+  <h2>Standards</h2>
+  <div class="grid">
+    {current.map((s) => <StandardCard standard={s} />)}
+  </div>
+
+  <h2>Legacy standards</h2>
+  <p class="lede">Still documented and in use, but no longer developed.</p>
+  <div class="grid">
+    {legacy.map((s) => <StandardCard standard={s} />)}
+  </div>
+</Base>
+
+<style>
+  .hero {
+    color: #fff;
+    border-radius: 14px;
+    padding: 64px 48px 40px;
+    margin-bottom: 16px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(122, 184, 64, 0.55) 0%, rgba(122, 184, 64, 0) 45%),
+      radial-gradient(90% 70% at 85% 0%, rgba(183, 220, 106, 0.35) 0%, rgba(183, 220, 106, 0) 40%),
+      linear-gradient(135deg, #1b3f8a 0%, #2c55aa 100%);
+  }
+  .kicker {
+    margin: 0 0 10px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b7dc6a;
+  }
+  .hero h1 { margin: 0 0 14px; font-size: 38px; font-weight: 800; max-width: 680px; }
+  .sub { margin: 0; font-style: italic; font-size: 19px; line-height: 1.65; color: #dceaf2; max-width: 620px; }
+
+  h2 { margin: 40px 0 16px; font-size: 22px; font-weight: 700; color: var(--blue); }
+  .lede { margin: -8px 0 16px; color: var(--grey); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr)); gap: 18px; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 40px 24px 28px; border-radius: 10px; }
+    .hero h1 { font-size: 28px; }
+    .sub { font-size: 17px; }
+  }
+</style>

@@ -1,0 +1,113 @@
+---
+// Look and feel follows media-provenance-guide.iptc.org until IPTC has a design system.
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/lora/latin-400.css';
+import '@fontsource/lora/latin-400-italic.css';
+import '@fontsource/lora/latin-700.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Developer resources for IPTC standards: specifications, guidelines, schemas and code.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/iptc-logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <img class="logo" src="/iptc-logo.svg" alt="IPTC" width="40" height="40" />
+        <span class="brand-text">Developers<span class="for">Resources for IPTC standards</span></span>
+      </a>
+      <nav>
+        <a href="https://iptc.org/standards/">Standards</a>
+        <a href="https://github.com/iptc">GitHub</a>
+        <a href="https://iptc.org/">iptc.org</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>IPTC, the global standards body of the news media.</p>
+      <p><a href="https://iptc.org/about-iptc/contact-us/">Contact IPTC</a></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --blue: #2c55aa;
+    --navy: #1b3f8a;
+    --tint: #eaf1f8;
+    --tint2: #f4f7fb;
+    --green: #2f7a2b;
+    --green-dark: #1f5a22;
+    --green-tint: #eef7e8;
+    --ink: #21272a;
+    --grey: #5b6770;
+    --line: #d8e1ee;
+    --sans: Montserrat, 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+    --serif: Lora, Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: #fff;
+  }
+  a { color: var(--blue); }
+  h1, h2, h3 { font-family: var(--sans); line-height: 1.25; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 14px 28px;
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo { height: 40px; width: 40px; }
+  .brand-text { font-family: var(--sans); font-weight: 700; color: #fff; font-size: 16px; line-height: 1.3; }
+  .brand-text .for { display: block; color: #9dc3ea; font-size: 12.5px; font-weight: 400; }
+  .topbar nav { display: flex; gap: 22px; font-family: var(--sans); font-size: 14px; font-weight: 600; }
+  .topbar nav a { color: #fff; text-decoration: none; opacity: 0.9; }
+  .topbar nav a:hover { opacity: 1; text-decoration: underline; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 56px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 22px 28px 34px;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--grey);
+  }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 700px) {
+    .topbar { padding: 12px 18px; }
+    main { padding: 22px 18px 40px; }
+  }
+</style>

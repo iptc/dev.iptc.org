@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { standards } from '../data/standards';
+---
+<Base title="Page not found: IPTC Developers">
+  <h1>Page not found</h1>
+  <p>
+    This page isn't on dev.iptc.org. Pages from the old developer wiki have moved to the IPTC Confluence spaces, and
+    most old links redirect automatically. If this one didn't, try the standard's space:
+  </p>
+  <ul>
+    {standards.filter((s) => s.wiki).map((s) => <li><a href={s.wiki}>{s.name}</a></li>)}
+  </ul>
+  <p><a href="/">All developer resources</a></p>
+</Base>
+
+<style>
+  h1 { color: var(--navy); font-size: 32px; font-weight: 800; margin: 16px 0 12px; }
+  p, ul { max-width: 40rem; }
+  ul { font-family: var(--sans); font-size: 15px; line-height: 1.9; }
+</style>

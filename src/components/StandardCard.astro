@@ -1,0 +1,101 @@
+---
+import type { Link, Standard } from '../data/standards';
+import { rows } from '../data/rows';
+
+interface Props {
+  standard: Standard;
+}
+const { standard: s } = Astro.props;
+const id = s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Every row, in the fixed order of `rows`; rows a standard lacks are left out.
+const links: Record<string, Link[]> = {
+  overview: s.overview ? [{ label: 'iptc.org', url: s.overview }] : [],
+  specs: s.specs,
+  guides: s.guides,
+  wiki: s.wiki ? [{ label: 'Confluence space', url: s.wiki }] : [],
+  github: s.github,
+  discussion: s.discussion ? [{ label: 'groups.io list', url: s.discussion }] : [],
+};
+---
+<article class="card" id={id}>
+  <h3>
+    {s.name}
+    {s.legacy && <span class="tag">Legacy</span>}
+  </h3>
+  <p class="summary">{s.summary}</p>
+  <dl>
+    {rows.filter((r) => links[r.key].length > 0).map((r) => (
+      <>
+        <dt>{r.label}</dt>
+        <dd>
+          <ul>{links[r.key].map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+        </dd>
+      </>
+    ))}
+  </dl>
+</article>
+
+<style>
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    font-family: var(--sans);
+    scroll-margin-top: 90px;
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    background: var(--green-tint);
+    border: 1px solid #cfe6b8;
+    border-radius: 4px;
+    padding: 1px 7px;
+  }
+  .summary {
+    margin: 0 0 16px;
+    font-family: var(--serif);
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--grey);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 6px 14px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  dt {
+    padding-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  dd { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  @media (max-width: 480px) {
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dd { margin-bottom: 8px; }
+  }
+</style>
